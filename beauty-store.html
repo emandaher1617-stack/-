@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMÉ — Beauty Elevated</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #F9F4EE;
+      --blush: #E8C9BC;
+      --rose: #C4796A;
+      --cocoa: #3A2A24;
+      --warm-gray: #8A7F7A;
+      --gold: #C9A96E;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--cocoa);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(249,244,238,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,121,106,0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: var(--cocoa);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--rose); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--rose); }
+
+    .nav-actions {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .nav-cart {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cocoa);
+      cursor: pointer;
+      border: 1px solid var(--cocoa);
+      padding: 0.5rem 1.2rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .nav-cart:hover {
+      background: var(--cocoa);
+      color: var(--cream);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--cocoa);
+      margin-bottom: 2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--warm-gray);
+      max-width: 380px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--cocoa);
+      color: var(--cream);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      transition: background 0.3s;
+      align-self: flex-start;
+    }
+
+    .hero-cta:hover { background: var(--rose); }
+
+    .hero-right {
+      position: relative;
+      background: var(--blush);
+      overflow: hidden;
+      animation: fadeIn 1.2s ease both 0.3s;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(201,169,110,0.25) 0%, transparent 60%);
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Decorative product illustration */
+    .bottle-group {
+      position: relative;
+      width: 340px;
+      height: 440px;
+    }
+
+    .bottle {
+      position: absolute;
+      border-radius: 60px 60px 40px 40px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .bottle-1 {
+      width: 90px; height: 200px;
+      background: linear-gradient(160deg, #d4b8a8, #c4a090);
+      left: 50px; bottom: 60px;
+      border-radius: 50px 50px 30px 30px;
+      animation-delay: 0s;
+      box-shadow: 8px 16px 40px rgba(58,42,36,0.18);
+    }
+
+    .bottle-1::before {
+      content: '';
+      position: absolute;
+      top: -24px; left: 50%;
+      transform: translateX(-50%);
+      width: 28px; height: 28px;
+      background: #b89080;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .bottle-1::after {
+      content: '';
+      position: absolute;
+      top: 40px; left: 12px; right: 12px;
+      height: 1px;
+      background: rgba(255,255,255,0.35);
+    }
+
+    .bottle-2 {
+      width: 70px; height: 170px;
+      background: linear-gradient(160deg, #3a2a24, #5a3a30);
+      right: 60px; bottom: 80px;
+      border-radius: 40px 40px 24px 24px;
+      animation-delay: -1.5s;
+      box-shadow: 8px 16px 40px rgba(58,42,36,0.25);
+    }
+
+    .bottle-2::before {
+      content: '';
+      position: absolute;
+      top: -18px; left: 50%;
+      transform: translateX(-50%);
+      width: 22px; height: 22px;
+      background: #2a1e1a;
+      border-radius: 50%;
+    }
+
+    .bottle-2::after {
+      content: '';
+      position: absolute;
+      top: 30px; left: 10px; right: 10px;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .bottle-3 {
+      width: 110px; height: 110px;
+      background: linear-gradient(135deg, #f0e4d4, #e8d4c0);
+      left: 130px; bottom: 260px;
+      border-radius: 50%;
+      animation-delay: -0.8s;
+      box-shadow: 8px 16px 40px rgba(58,42,36,0.15);
+    }
+
+    .bottle-3::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: 50%;
+      transform: translateX(-50%);
+      width: 30px; height: 14px;
+      background: #c9a96e;
+      border-radius: 8px;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 2.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cocoa);
+      opacity: 0.6;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      background: var(--cocoa);
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--blush);
+      letter-spacing: 0.1em;
+      flex-shrink: 0;
+    }
+
+    .marquee-dot {
+      color: var(--gold);
+    }
+
+    /* ── CATEGORIES ── */
+    .categories {
+      padding: 8rem 6rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    .section-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rose);
+      padding-bottom: 2px;
+      transition: opacity 0.3s;
+    }
+
+    .section-link:hover { opacity: 0.6; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 320px 320px;
+      gap: 1.2rem;
+    }
+
+    .cat-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cat-card:first-child { grid-row: 1 / 3; }
+
+    .cat-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s ease;
+    }
+
+    .cat-card:hover .cat-bg { transform: scale(1.06); }
+
+    .cat-card:nth-child(1) .cat-bg { background: linear-gradient(145deg, #E8C9BC, #D4A898); }
+    .cat-card:nth-child(2) .cat-bg { background: linear-gradient(145deg, #3A2A24, #5A3A30); }
+    .cat-card:nth-child(3) .cat-bg { background: linear-gradient(145deg, #C9A96E, #B8924A); }
+    .cat-card:nth-child(4) .cat-bg { background: linear-gradient(145deg, #F0E4D4, #E0D0BC); }
+    .cat-card:nth-child(5) .cat-bg { background: linear-gradient(145deg, #C4796A, #A8584A); }
+
+    /* Decorative shapes inside cards */
+    .cat-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.18;
+    }
+
+    .cat-card:nth-child(1) .cat-shape {
+      width: 280px; height: 280px;
+      background: var(--rose);
+      right: -60px; top: -60px;
+    }
+
+    .cat-card:nth-child(2) .cat-shape {
+      width: 140px; height: 140px;
+      background: var(--blush);
+      left: -30px; bottom: -30px;
+    }
+
+    .cat-info {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+    }
+
+    .cat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .cat-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .cat-card:nth-child(1) .cat-label,
+    .cat-card:nth-child(4) .cat-label { color: var(--warm-gray); }
+    .cat-card:nth-child(1) .cat-name,
+    .cat-card:nth-child(4) .cat-name { color: var(--cocoa); }
+
+    .cat-card:nth-child(2) .cat-label,
+    .cat-card:nth-child(5) .cat-label { color: var(--blush); }
+    .cat-card:nth-child(2) .cat-name,
+    .cat-card:nth-child(5) .cat-name { color: var(--cream); }
+
+    .cat-card:nth-child(3) .cat-label { color: rgba(58,42,36,0.6); }
+    .cat-card:nth-child(3) .cat-name { color: var(--cocoa); }
+
+    /* ── FEATURED PRODUCTS ── */
+    .products {
+      padding: 4rem 6rem 8rem;
+      background: var(--white);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .product-card {
+      cursor: pointer;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .product-card:nth-child(2) { animation-delay: 0.1s; }
+    .product-card:nth-child(3) { animation-delay: 0.2s; }
+    .product-card:nth-child(4) { animation-delay: 0.3s; }
+
+    .product-img {
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-bg { transform: scale(1.04); }
+
+    .product-card:nth-child(1) .product-bg { background: linear-gradient(160deg, #EDD5C8, #E0C0B0); }
+    .product-card:nth-child(2) .product-bg { background: linear-gradient(160deg, #D8E8E0, #C0D8CC); }
+    .product-card:nth-child(3) .product-bg { background: linear-gradient(160deg, #EDE0D8, #D8CEC8); }
+    .product-card:nth-child(4) .product-bg { background: linear-gradient(160deg, #E8DED8, #D4C8C0); }
+
+    /* Mini decorative bottles in product cards */
+    .product-icon {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .mini-bottle {
+      width: 48px; height: 110px;
+      border-radius: 28px 28px 18px 18px;
+      position: relative;
+    }
+
+    .mini-bottle::before {
+      content: '';
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      width: 16px; height: 16px;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .product-card:nth-child(1) .mini-bottle { background: linear-gradient(160deg,#c4796a,#a85848); }
+    .product-card:nth-child(1) .mini-bottle::before { background: #8a3828; }
+    .product-card:nth-child(2) .mini-bottle { background: linear-gradient(160deg,#3a6a58,#285040); width:56px; height:56px; border-radius:50%; }
+    .product-card:nth-child(2) .mini-bottle::before { display:none; }
+    .product-card:nth-child(3) .mini-bottle { background: linear-gradient(160deg,#c9a96e,#b8924a); width:42px; height:130px; border-radius:40px 40px 20px 20px; }
+    .product-card:nth-child(3) .mini-bottle::before { background:#9a7230; border-radius:50%; }
+    .product-card:nth-child(4) .mini-bottle { background: linear-gradient(160deg,#3a2a24,#5a3a30); }
+    .product-card:nth-child(4) .mini-bottle::before { background:#1a100c; border-radius:50%; }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--rose);
+      color: var(--white);
+      padding: 0.3rem 0.7rem;
+    }
+
+    .product-wishlist {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .product-wishlist:hover { background: var(--rose); }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+      color: var(--cocoa);
+    }
+
+    .product-sub {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--cocoa);
+    }
+
+    .product-add {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      border: 1px solid var(--rose);
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: none;
+    }
+
+    .product-add:hover {
+      background: var(--rose);
+      color: var(--white);
+    }
+
+    /* ── RITUAL / ABOUT STRIP ── */
+    .ritual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+    }
+
+    .ritual-left {
+      background: var(--cocoa);
+      padding: 6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ritual-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .ritual-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 1.8rem;
+    }
+
+    .ritual-title em { font-style: italic; color: var(--blush); }
+
+    .ritual-text {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: rgba(249,244,238,0.6);
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+    }
+
+    .ritual-cta {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 3px;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .ritual-cta:hover { opacity: 0.6; }
+
+    .ritual-right {
+      background: var(--blush);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ritual-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 30% 50%, rgba(201,169,110,0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 20%, rgba(196,121,106,0.2) 0%, transparent 40%);
+    }
+
+    .ritual-numbers {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5rem;
+      gap: 3rem;
+      align-content: center;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--cocoa);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin-top: 0.5rem;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 8rem 6rem;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .testimonials .section-title { margin-bottom: 4rem; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .testi-card {
+      background: var(--white);
+      padding: 2.5rem;
+      text-align: left;
+      position: relative;
+    }
+
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--blush);
+      line-height: 0.5;
+      margin-bottom: 1.2rem;
+    }
+
+    .testi-text {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--warm-gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .testi-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cocoa);
+      font-weight: 500;
+    }
+
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--rose);
+      padding: 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .newsletter-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1rem;
+    }
+
+    .newsletter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .newsletter-sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 2.5rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+      outline: none;
+    }
+
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.55); }
+
+    .newsletter-btn {
+      padding: 1rem 1.8rem;
+      background: var(--cocoa);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .newsletter-btn:hover { background: #2a1e1a; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--cocoa);
+      padding: 5rem 6rem 2.5rem;
+      color: rgba(249,244,238,0.5);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand .nav-logo {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--cream);
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(249,244,238,0.45);
+      max-width: 220px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-col a {
+      font-size: 0.85rem;
+      color: rgba(249,244,238,0.45);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover { color: var(--blush); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(249,244,238,0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">LUM<span>É</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Skincare</a></li>
+      <li><a href="#">Makeup</a></li>
+      <li><a href="#">Fragrance</a></li>
+      <li><a href="#">Body</a></li>
+      <li><a href="#">Gifts</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-cart">Bag (0)</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">New Collection — Spring 2026</p>
+      <h1 class="hero-title">Beauty is a<br><em>ritual,</em><br>not a routine.</h1>
+      <p class="hero-desc">Curated formulas crafted with rare botanicals and modern science — for skin that glows from within.</p>
+      <a href="#products" class="hero-cta">Shop the Collection</a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="bottle-group">
+          <div class="bottle bottle-1"></div>
+          <div class="bottle bottle-2"></div>
+          <div class="bottle bottle-3"></div>
+        </div>
+      </div>
+      <p class="hero-tag">Clean · Conscious · Crafted</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">Radiant Skin</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Clean Beauty</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Botanical Bliss</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Effortless Glow</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Skin Rituals</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Rare Formulas</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Radiant Skin</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Clean Beauty</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Botanical Bliss</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Effortless Glow</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Skin Rituals</span>
+      <span class="marquee-item marquee-dot">✦</span>
+      <span class="marquee-item">Rare Formulas</span>
+      <span class="marquee-item marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <div class="section-header">
+      <h2 class="section-title">Shop by<br><em>Category</em></h2>
+      <a href="#" class="section-link">View All</a>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card">
+        <div class="cat-bg"></div>
+        <div class="cat-shape"></div>
+        <div class="cat-info">
+          <p class="cat-label">Bestsellers</p>
+          <h3 class="cat-name">Skincare</h3>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg"></div>
+        <div class="cat-shape"></div>
+        <div class="cat-info">
+          <p class="cat-label">Trending</p>
+          <h3 class="cat-name">Makeup</h3>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg"></div>
+        <div class="cat-info">
+          <p class="cat-label">Signature</p>
+          <h3 class="cat-name">Fragrance</h3>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg"></div>
+        <div class="cat-info">
+          <p class="cat-label">Indulge</p>
+          <h3 class="cat-name">Body</h3>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg"></div>
+        <div class="cat-info">
+          <p class="cat-label">For Her</p>
+          <h3 class="cat-name">Gifts</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-header">
+      <h2 class="section-title">Featured<br><em>Products</em></h2>
+      <a href="#" class="section-link">Shop All</a>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-bg"></div>
+          <div class="product-icon"><div class="mini-bottle"></div></div>
+          <span class="product-badge">New</span>
+          <div class="product-wishlist">♡</div>
+        </div>
+        <p class="product-name">Velvet Rose Serum</p>
+        <p class="product-sub">Brightening · 30ml</p>
+        <div class="product-footer">
+          <span class="product-price">$68</span>
+          <button class="product-add">Add</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-bg"></div>
+          <div class="product-icon"><div class="mini-bottle"></div></div>
+          <span class="product-badge">Bestseller</span>
+          <div class="product-wishlist">♡</div>
+        </div>
+        <p class="product-name">Jade Glow Balm</p>
+        <p class="product-sub">Hydrating · 50ml</p>
+        <div class="product-footer">
+          <span class="product-price">$54</span>
+          <button class="product-add">Add</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-bg"></div>
+          <div class="product-icon"><div class="mini-bottle"></div></div>
+          <div class="product-wishlist">♡</div>
+        </div>
+        <p class="product-name">Golden Hour Oil</p>
+        <p class="product-sub">Nourishing · 25ml</p>
+        <div class="product-footer">
+          <span class="product-price">$92</span>
+          <button class="product-add">Add</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <div class="product-bg"></div>
+          <div class="product-icon"><div class="mini-bottle"></div></div>
+          <span class="product-badge">Limited</span>
+          <div class="product-wishlist">♡</div>
+        </div>
+        <p class="product-name">Noir Ritual Cream</p>
+        <p class="product-sub">Anti-aging · 50ml</p>
+        <div class="product-footer">
+          <span class="product-price">$120</span>
+          <button class="product-add">Add</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RITUAL / ABOUT -->
+  <section class="ritual">
+    <div class="ritual-left">
+      <p class="ritual-eyebrow">Our Philosophy</p>
+      <h2 class="ritual-title">Beauty rooted<br>in <em>nature,</em><br>perfected by science.</h2>
+      <p class="ritual-text">Every formula begins with ethically sourced botanicals and ends with clinically proven results. We believe beauty should be luxurious, conscious, and effective — all at once.</p>
+      <a href="#" class="ritual-cta">Our Story</a>
+    </div>
+    <div class="ritual-right">
+      <div class="ritual-pattern"></div>
+      <div class="ritual-numbers">
+        <div class="stat">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">Natural Ingredients</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">12+</span>
+          <span class="stat-label">Years of Research</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">0</span>
+          <span class="stat-label">Harmful Chemicals</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">50k</span>
+          <span class="stat-label">Happy Customers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header" style="justify-content:center;">
+      <h2 class="section-title">What Our<br><em>Clients Say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The Velvet Rose Serum transformed my skin within two weeks. My complexion has never been so radiant and even-toned. Absolutely obsessed.</p>
+        <p class="testi-author">— Sara M., Dubai</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">LUMÉ is the only brand I trust. The ingredients are clean, the packaging is gorgeous, and the results speak for themselves. A true luxury experience.</p>
+        <p class="testi-author">— Nadia K., Paris</p>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The Golden Hour Oil is liquid gold — literally. My skin drinks it up and glows all day. I've gifted this to every woman I care about.</p>
+        <p class="testi-author">— Leila A., London</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <p class="newsletter-eyebrow">Join the Inner Circle</p>
+    <h2 class="newsletter-title">Your glow, delivered.</h2>
+    <p class="newsletter-sub">New arrivals, exclusive offers & beauty rituals — straight to your inbox.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Your email address" />
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">LUM<span style="color:var(--rose)">É</span></a>
+        <p class="footer-tagline">Beauty elevated through nature, science, and conscious craft.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Skincare</a></li>
+          <li><a href="#">Makeup</a></li>
+          <li><a href="#">Fragrance</a></li>
+          <li><a href="#">Body</a></li>
+          <li><a href="#">Gift Sets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Ingredients</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Orders & Returns</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LUMÉ Beauty. All rights reserved.</span>
+      <span>Made with ♡ for your skin</span>
+    </div>
+  </footer>
+
+</body>
+</html>
